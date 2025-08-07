@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "MyUS 商品情報JSON抽出",
+  "version": "1.0",
+  "description": "MyUS商品ページから情報をJSON形式で抽出し、クリップボードにコピーします。",
+  "permissions": [
+    "contextMenus",
+    "scripting",
+    "activeTab",
+    "clipboardWrite",
+    "storage"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "host_permissions": ["https://shopping.myus.com/*"],
+  "action": {
+    "default_title": "商品情報JSON取得"
+  },
+  "icons": {
+    "48": "icons/icon.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["browser-polyfill.js", "content_script.js"]
+    }
+  ]
+}
